@@ -422,7 +422,7 @@ fun SettingsScreen(
     }
 }
 
-/** Connected toggle group over the three network modes, shared by every mode picker. */
+// Connected toggle group over the three network modes, shared by every mode picker.
 @Composable
 private fun ModeToggleGroup(
     selected: NetworkMode,

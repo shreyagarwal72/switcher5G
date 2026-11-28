@@ -455,7 +455,7 @@ fun HomeScreenContent(prefs: AppPreferences) {
     }
 }
 
-/** Modal shown while the privileged switch runs; blocks input behind it. */
+// Modal shown while the privileged switch runs; blocks input behind it.
 @Composable
 private fun SwitchingDialog(modeName: String) {
     Dialog(

@@ -71,10 +71,7 @@ object Manual5gSwitchHelper {
         }
     }
 
-    /**
-     * Dedicated Band Selection / Band Locking menu launcher.
-     * Attempts Samsung ServiceMode, AOSP BandMode, Qualcomm & MediaTek band lock activities.
-     */
+    // Dedicated Band Selection / Band Locking menu launcher. Attempts Samsung ServiceMode, AOSP BandMode, Qualcomm & MediaTek band lock activities.
     fun openBandSelection(context: Context): Boolean {
         val bandComponents = arrayOf(
             Pair("com.android.settings", "com.android.settings.BandMode"),
@@ -107,9 +104,7 @@ object Manual5gSwitchHelper {
         return openRadioInfo(context)
     }
 
-    /**
-     * Helper to navigate the user directly into Switcher 5G app from QS Tiles.
-     */
+    // Helper to navigate the user directly into Switcher 5G app from QS Tiles.
     fun openMainActivity(context: Context): Boolean {
         val intent = Intent().apply {
             setClassName(context.packageName, "com.app.switcher5g.MainActivity")

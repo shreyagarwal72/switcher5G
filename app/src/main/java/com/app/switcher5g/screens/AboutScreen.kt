@@ -345,10 +345,7 @@ fun AboutScreen(
     }
 }
 
-/**
- * Developer Hero Section with 360° Infinite Cookie Rotation avatar,
- * Vanshu Agarwal bio, and 3-pill segmented contact deck.
- */
+// Developer Hero Section with 360° Infinite Cookie Rotation avatar, Vanshu Agarwal bio, and 3-pill segmented contact deck.
 @Composable
 private fun DeveloperHeroSection(
     versionName: String,

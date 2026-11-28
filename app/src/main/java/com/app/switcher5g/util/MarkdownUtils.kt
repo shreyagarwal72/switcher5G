@@ -6,10 +6,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 
-/**
- * Utility to parse markdown bold syntax (`**text**`) into Compose AnnotatedString,
- * and sanitize pipe `|` characters or unwanted formatting artifacts.
- */
+// Utility to parse markdown bold syntax (`**text**`) into Compose AnnotatedString, and sanitize pipe `|` characters or unwanted formatting artifacts.
 object MarkdownUtils {
 
     fun parseMarkdown(input: String): AnnotatedString {

@@ -13,10 +13,7 @@ import androidx.graphics.shapes.circle
 import androidx.graphics.shapes.star
 import androidx.graphics.shapes.toPath
 
-/**
- * CompositionLocal providing global enablement of the 35 Material 3 Expressive shapes.
- * When false, components fall back to gentle default rounded corners.
- */
+// CompositionLocal providing global enablement of the 35 Material 3 Expressive shapes. When false, components fall back to gentle default rounded corners.
 val LocalExpressiveShapesEnabled = compositionLocalOf { true }
 
 /**
@@ -62,7 +59,7 @@ val LocalExpressiveShapesEnabled = compositionLocalOf { true }
  * 34. Bun
  * 35. Heart
  *
- * Provides [toShape] extension converting any [RoundedPolygon] or [ExpressiveShapeHolder] seamlessly to Compose [Shape].
+ * Provides [toShape] extension converting any [RoundedPolygon] or [ExpressiveShapeHolder] smoothly to Compose [Shape].
  */
 
 data class ExpressiveShapeHolder(
@@ -74,9 +71,7 @@ data class ExpressiveShapeHolder(
     fun toShape(): Shape = cachedShape
 }
 
-/**
- * Converts a [RoundedPolygon] into a Jetpack Compose [Shape].
- */
+// Converts a [RoundedPolygon] into a Jetpack Compose [Shape].
 fun RoundedPolygon.toShape(): Shape {
     return GenericShape { size, _ ->
         val androidPath = this@toShape.toPath()
@@ -546,7 +541,7 @@ object PetalMaterialShapes {
         )
     }
 
-    /** Complete catalog list of ALL official Material 3 Expressive shapes. */
+    // Complete catalog list of ALL official Material 3 Expressive shapes.
     val allShapes: List<ExpressiveShapeHolder> by lazy {
         listOf(
             // Basic & Geometric (8)
@@ -563,7 +558,7 @@ object PetalMaterialShapes {
     }
 }
 
-/** Alias for backward compatibility with Material3 MaterialShapes callers */
+// Alias for backward compatibility with Material3 MaterialShapes callers
 object MaterialShapes {
     val Circle = PetalMaterialShapes.Circle
     val Square = PetalMaterialShapes.Square
@@ -621,10 +616,7 @@ object MaterialShapes {
     val allShapes = PetalMaterialShapes.allShapes
 }
 
-/**
- * Material 3 Expressive Shapes Extensions on [Shapes].
- * Provides extended token properties for Expressive design scale.
- */
+// Material 3 Expressive Shapes Extensions on [Shapes]. Provides extended token properties for Expressive design scale.
 val Shapes.extraSmallIncreased: Shape
     get() = RoundedCornerShape(8.dp)
 

@@ -22,10 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.app.switcher5g.ui.components.bouncyClickable
 
-/**
- * Material 3 Expressive UI Catalog Component Suite
- * Imported from material-3-expressive-catalog.
- */
+// Material 3 Expressive UI Catalog Component Suite Imported from material-3-expressive-catalog.
 
 // 1. Expressive Floating Toolbar
 @Composable

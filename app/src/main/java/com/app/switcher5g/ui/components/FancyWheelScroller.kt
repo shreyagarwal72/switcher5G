@@ -21,9 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
 
-/**
- * A wheel picker component that allows scrolling to select from a list of items.
- */
+// A wheel picker component that allows scrolling to select from a list of items.
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun FancyWheelScroller(

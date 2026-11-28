@@ -44,9 +44,7 @@ import androidx.compose.ui.unit.sp
 import com.app.switcher5g.network.NetworkMode
 import kotlin.math.roundToInt
 
-/**
- * Specification details for discrete Network Modes displayed on the slider.
- */
+// Specification details for discrete Network Modes displayed on the slider.
 data class NetworkModeSpec(
     val mode: NetworkMode,
     val shortLabel: String,
@@ -59,9 +57,7 @@ data class NetworkModeSpec(
     val description: String,
 )
 
-/**
- * Specs helper for Network Modes.
- */
+// Specs helper for Network Modes.
 fun getNetworkModeSpec(mode: NetworkMode): NetworkModeSpec = when (mode) {
     NetworkMode.NR_ONLY -> NetworkModeSpec(
         mode = NetworkMode.NR_ONLY,

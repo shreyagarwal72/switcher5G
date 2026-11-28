@@ -20,9 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.app.switcher5g.network.Manual5gSwitchHelper
 
-/**
- * First-Time User Dialog for Manual 5G Switching via OpenAppsLabs/5G system activity resolution.
- */
+// First-Time User Dialog for Manual 5G Switching via OpenAppsLabs/5G system activity resolution.
 @Composable
 fun Manual5gFirstTimeDialog(
     onDismissRequest: () -> Unit,

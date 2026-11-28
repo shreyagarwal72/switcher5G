@@ -19,10 +19,7 @@ data class LogEntry(
     val throwableMessage: String? = null,
 )
 
-/**
- * Lightweight, memory-optimized logger facility.
- * Bounded queue prevents RAM bloat.
- */
+// Lightweight, memory-optimized logger facility. Bounded queue prevents RAM bloat.
 object AppLogger {
 
     private var nextId = 1L

@@ -5,9 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import rikka.shizuku.Shizuku
 
-/**
- * Wrapper around Shizuku's static permission API and live event listeners.
- */
+// Wrapper around Shizuku's static permission API and live event listeners.
 object ShizukuHelper {
 
     const val REQUEST_CODE = 5271

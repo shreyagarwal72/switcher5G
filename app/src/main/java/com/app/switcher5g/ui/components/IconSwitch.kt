@@ -9,9 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.vector.ImageVector
 
-/**
- * Switch with the feature's icon riding inside the thumb, modeled from Stride.
- */
+// Switch with the feature's icon riding inside the thumb, modeled from Stride.
 @Composable
 fun IconSwitch(
     checked: Boolean,

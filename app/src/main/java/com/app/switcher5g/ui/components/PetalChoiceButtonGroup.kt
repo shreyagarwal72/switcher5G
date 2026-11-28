@@ -28,7 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Option model for [PetalChoiceButtonGroup]. */
+// Option model for [PetalChoiceButtonGroup].
 data class PetalButtonGroupItem<T>(
     val value: T,
     val label: String,
@@ -148,7 +148,7 @@ fun <T> PetalChoiceButtonGroup(
     }
 }
 
-/** Index-based convenience overload for simple label (and optional icon) lists. */
+// Index-based convenience overload for simple label (and optional icon) lists.
 @Composable
 fun PetalChoiceButtonGroup(
     labels: List<String>,

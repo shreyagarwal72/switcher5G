@@ -46,16 +46,16 @@ private const val MIN_REFRESH_DISPLAY_MS = 600L
 
 @Stable
 private class PullGesture {
-    /** 0f..1f pull progress fed to the indicator (observed by composition). */
+    // 0f..1f pull progress fed to the indicator (observed by composition).
     var progress by mutableFloatStateOf(0f)
 
-    /** True from release-past-threshold until the refresh has really finished (observed). */
+    // True from release-past-threshold until the refresh has really finished (observed).
     var committed by mutableStateOf(false)
 
-    /** Raw finger travel in px past the top edge. Only read from gesture callbacks. */
+    // Raw finger travel in px past the top edge. Only read from gesture callbacks.
     var rawPx = 0f
 
-    /** Set when a second finger lands, so a pinch can never start or continue a pull. */
+    // Set when a second finger lands, so a pinch can never start or continue a pull.
     var blocked = false
 
     var tickFired = false
@@ -185,7 +185,7 @@ private class PullController(
         if (gesture.rawPx > 0f) gesture.reset()
     }
 
-    /** Finger lifted: start a refresh once, or spring the indicator away. Idempotent. */
+    // Finger lifted: start a refresh once, or spring the indicator away. Idempotent.
     fun onRelease(): Boolean {
         val raw = gesture.rawPx
         if (raw <= 0f) return false

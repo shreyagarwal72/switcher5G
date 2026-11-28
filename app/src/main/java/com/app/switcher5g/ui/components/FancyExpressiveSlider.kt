@@ -21,10 +21,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
-/**
- * A slider with M3-Expressive-style "squishy" track and a floating value tooltip.
- * Reports discrete Int values in [min, max] via [onValueChange].
- */
+// A slider with M3-Expressive-style "squishy" track and a floating value tooltip. Reports discrete Int values in [min, max] via [onValueChange].
 @Composable
 fun FancyExpressiveSlider(
     value: Int,

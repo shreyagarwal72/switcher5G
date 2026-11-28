@@ -12,9 +12,7 @@ import java.io.File
  */
 object RootHelper {
 
-    /**
-     * Checks if the `su` binary exists on the system PATH or standard binary locations.
-     */
+    // Checks if the `su` binary exists on the system PATH or standard binary locations.
     fun isRootAvailable(): Boolean {
         val paths = arrayOf(
             "/system/app/Superuser.apk",
@@ -33,17 +31,13 @@ object RootHelper {
         return runSuCommand("which su").isSuccess
     }
 
-    /**
-     * Checks if root permission (`su`) has been granted to the app.
-     */
+    // Checks if root permission (`su`) has been granted to the app.
     suspend fun isRootGranted(): Boolean = withContext(Dispatchers.IO) {
         val result = runSuCommand("id")
         result.isSuccess && result.output.contains("uid=0")
     }
 
-    /**
-     * Prompts the SuperUser manager (Magisk / KernelSU / APatch / SuperSU) for root access.
-     */
+    // Prompts the SuperUser manager (Magisk / KernelSU / APatch / SuperSU) for root access.
     suspend fun requestRootAccess(): Boolean = withContext(Dispatchers.IO) {
         AppLogger.i("RootHelper", "Requesting Root su permission…")
         val result = runSuCommand("id")
@@ -52,9 +46,7 @@ object RootHelper {
         granted
     }
 
-    /**
-     * Executes a command via root shell (`su -c <command>`).
-     */
+    // Executes a command via root shell (`su -c <command>`).
     fun runSuCommand(command: String): CommandResult {
         return try {
             val process = Runtime.getRuntime().exec(arrayOf("su", "-c", command))
@@ -77,9 +69,7 @@ object RootHelper {
         }
     }
 
-    /**
-     * Executes network mode switch via root `cmd phone` or `settings put` APIs.
-     */
+    // Executes network mode switch via root `cmd phone` or `settings put` APIs.
     suspend fun switchNetworkMode(mode: NetworkMode, subId: Int): SwitchResult = withContext(Dispatchers.IO) {
         val modeIds = when (mode) {
             NetworkMode.NR_ONLY -> listOf(28) // NETWORK_MODE_NR_ONLY (5G SA)

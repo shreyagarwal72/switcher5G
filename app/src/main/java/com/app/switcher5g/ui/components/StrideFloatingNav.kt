@@ -57,7 +57,7 @@ data class NavDestination(
     val route: String,
     val label: String,
     val icon: ImageVector,
-    /** Extra icon rotation (degrees) applied with a spring while the tab is selected. */
+    // Extra icon rotation (degrees) applied with a spring while the tab is selected.
     val selectedRotation: Float = 0f,
 )
 

@@ -8,10 +8,7 @@ import com.app.switcher5g.util.AppLogger
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import java.lang.reflect.InvocationTargetException
 
-/**
- * Hosted by Shizuku in a separate `shell`-UID process.
- * Provides multi-strategy network mode switching for 5G SA (NR_ONLY), 5G NSA (NR_LTE), and 4G (LTE_ONLY).
- */
+// Hosted by Shizuku in a separate `shell`-UID process. Provides multi-strategy network mode switching for 5G SA (NR_ONLY), 5G NSA (NR_LTE), and 4G (LTE_ONLY).
 class NetworkModeUserService : IUserService.Stub() {
 
     init {

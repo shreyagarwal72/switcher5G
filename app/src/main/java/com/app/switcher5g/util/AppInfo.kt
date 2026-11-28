@@ -2,9 +2,7 @@ package com.app.switcher5g.util
 
 import android.content.Context
 
-/**
- * Single source of truth for Switcher 5G versioning & package information.
- */
+// Single source of truth for Switcher 5G versioning & package information.
 object AppInfo {
     const val VERSION_NAME = "1.0.0"
     const val VERSION_CODE = 1

@@ -34,9 +34,7 @@ import kotlinx.coroutines.delay
 import kotlin.random.Random
 
 object SwitcherSplashState {
-    /**
-     * In-memory process flag ensuring the splash screen plays once per app launch session.
-     */
+    // In-memory process flag ensuring the splash screen plays once per app launch session.
     @Volatile
     var hasShownThisSession: Boolean = false
 }

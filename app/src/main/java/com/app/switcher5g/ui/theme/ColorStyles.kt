@@ -73,7 +73,7 @@ fun ColorScheme.applyStyle(style: ColorStyle): ColorScheme = when (style) {
         )
 }
 
-/** Pure-black window with a near-black elevation ladder for AMOLED panels. */
+// Pure-black window with a near-black elevation ladder for AMOLED panels.
 fun ColorScheme.applyAmoled(): ColorScheme = copy(
     background = Color.Black,
     surface = Color.Black,

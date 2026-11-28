@@ -66,7 +66,7 @@ private const val POP_EXIT_MAX_SCALE_DELTA = 0.15f
 private const val MAX_DEPTH_BLUR_DP = 24f
 private const val CORNER_RADIUS_DP = 32f
 
-/** Live state of an in-flight predictive back gesture. */
+// Live state of an in-flight predictive back gesture.
 data class PredictiveBackState(
     val isActive: Boolean = false,
     val progress: Float = 0f,
@@ -77,7 +77,7 @@ data class PredictiveBackState(
     }
 }
 
-/** Lets any descendant react to the gesture progress live (for example to fade chrome). */
+// Lets any descendant react to the gesture progress live (for example to fade chrome).
 val LocalPredictiveBackState = compositionLocalOf { PredictiveBackState.Idle }
 
 /**

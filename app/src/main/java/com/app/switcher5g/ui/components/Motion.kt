@@ -25,10 +25,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/**
- * Staggered springy entrance animation: fade-in + rise + gentle overshoot scale.
- * Give sequential [index]es to cascade screen cards.
- */
+// Staggered springy entrance animation: fade-in + rise + gentle overshoot scale. Give sequential [index]es to cascade screen cards.
 @Composable
 fun Modifier.entrance(index: Int = 0): Modifier {
     val alphaAnim = remember { Animatable(0f) }
@@ -58,9 +55,7 @@ fun Modifier.entrance(index: Int = 0): Modifier {
     }
 }
 
-/**
- * Expressive tap feedback: squashes on press and springs back on release.
- */
+// Expressive tap feedback: squashes on press and springs back on release.
 @Composable
 fun Modifier.bouncyClickable(
     scaleDown: Float = 0.9f,
@@ -88,7 +83,7 @@ fun Modifier.bouncyClickable(
     )
 }
 
-/** Gentle infinite breathing scale for active elements. */
+// Gentle infinite breathing scale for active elements.
 @Composable
 fun Modifier.pulse(from: Float = 1f, to: Float = 1.1f, durationMs: Int = 1500): Modifier {
     val transition = rememberInfiniteTransition(label = "pulse")
@@ -107,7 +102,7 @@ fun Modifier.pulse(from: Float = 1f, to: Float = 1.1f, durationMs: Int = 1500): 
     }
 }
 
-/** Infinite vertical bobbing motion. */
+// Infinite vertical bobbing motion.
 @Composable
 fun Modifier.bob(amplitude: Dp = 5.dp, durationMs: Int = 1800): Modifier {
     val transition = rememberInfiniteTransition(label = "bob")

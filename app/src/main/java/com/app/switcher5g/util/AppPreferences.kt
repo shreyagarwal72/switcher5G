@@ -111,7 +111,7 @@ class AppPreferences(private val context: Context) {
             prefs.edit().putBoolean(KEY_HAS_SEEN_MANUAL_5G_DIALOG, value).apply()
         }
 
-    /** Petal predictive-back: live gesture preview (scale, corner clip, parallax) on back swipes. */
+    // Petal predictive-back: live gesture preview (scale, corner clip, parallax) on back swipes.
     var predictiveBack: Boolean
         get() = predictiveBackState
         set(value) {
@@ -119,7 +119,7 @@ class AppPreferences(private val context: Context) {
             prefs.edit().putBoolean(KEY_PREDICTIVE_BACK, value).apply()
         }
 
-    /** Petal depth blur: blurs and dims the screen behind during back gestures and transitions. */
+    // Petal depth blur: blurs and dims the screen behind during back gestures and transitions.
     var depthBlur: Boolean
         get() = depthBlurState
         set(value) {

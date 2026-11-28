@@ -20,9 +20,7 @@ import com.app.switcher5g.update.UpdateInfo
 import com.app.switcher5g.update.UpdateManager
 import kotlinx.coroutines.launch
 
-/**
- * Proper Update Available Dialog triggered on app start or manual check when a new release is available.
- */
+// Proper Update Available Dialog triggered on app start or manual check when a new release is available.
 @Composable
 fun UpdateAvailableDialog(
     updateInfo: UpdateInfo,

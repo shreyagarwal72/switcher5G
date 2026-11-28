@@ -24,9 +24,7 @@ data class BottomBarItem(
     val icon: ImageVector,
 )
 
-/**
- * Floating pill nav bar with a spring-animated selection indicator.
- */
+// Floating pill nav bar with a spring-animated selection indicator.
 @Composable
 fun FloatingDepthBottomBar(
     items: List<BottomBarItem>,

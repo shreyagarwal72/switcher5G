@@ -72,7 +72,7 @@ fun petalGroupPositionFor(index: Int, count: Int): PetalGroupPosition = when {
     else -> PetalGroupPosition.MIDDLE
 }
 
-/** Surface colour for group rows: white-ish on light backgrounds, raised tone on dark ones. */
+// Surface colour for group rows: white-ish on light backgrounds, raised tone on dark ones.
 @Composable
 fun petalGroupColor(): Color {
     val scheme = MaterialTheme.colorScheme
@@ -90,7 +90,7 @@ private fun rememberPressScale(interactionSource: MutableInteractionSource): Flo
     return scale
 }
 
-/** Collects the rows of a [PetalGroup]; each row receives the corner position it must render. */
+// Collects the rows of a [PetalGroup]; each row receives the corner position it must render.
 class PetalGroupScope {
     internal val rows = mutableListOf<@Composable (PetalGroupPosition) -> Unit>()
 
@@ -99,7 +99,7 @@ class PetalGroupScope {
     }
 }
 
-/** A vertical group of connected rows. Add rows with [PetalGroupScope.row]. */
+// A vertical group of connected rows. Add rows with [PetalGroupScope.row].
 @Composable
 fun PetalGroup(
     modifier: Modifier = Modifier,
@@ -112,7 +112,7 @@ fun PetalGroup(
     }
 }
 
-/** Section title above a [PetalGroup] (optionally with a short description). */
+// Section title above a [PetalGroup] (optionally with a short description).
 @Composable
 fun PetalSectionLabel(
     text: String,
@@ -141,7 +141,7 @@ fun PetalSectionLabel(
     }
 }
 
-/** Section = label + group, the standard way every screen lays out its containment. */
+// Section = label + group, the standard way every screen lays out its containment.
 @Composable
 fun PetalSection(
     title: String,
@@ -155,7 +155,7 @@ fun PetalSection(
     }
 }
 
-/** Colour pairs for icon badges. */
+// Colour pairs for icon badges.
 enum class PetalBadgeVariant { PRIMARY, SECONDARY, TERTIARY, SURFACE_TONAL, ERROR }
 
 @Composable
@@ -167,7 +167,7 @@ fun PetalBadgeVariant.colors(): Pair<Color, Color> = when (this) {
     PetalBadgeVariant.ERROR -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
 }
 
-/** Icon inside a Material 3 Expressive shaped container (cookie, sunny, clover, ...). */
+// Icon inside a Material 3 Expressive shaped container (cookie, sunny, clover, ...).
 @Composable
 fun PetalShapedIcon(
     icon: ImageVector,
@@ -189,7 +189,7 @@ fun PetalShapedIcon(
     }
 }
 
-/** Shaped container for arbitrary content (for example a loading indicator in place of an icon). */
+// Shaped container for arbitrary content (for example a loading indicator in place of an icon).
 @Composable
 fun PetalShapedContainer(
     modifier: Modifier = Modifier,
@@ -210,7 +210,7 @@ fun PetalShapedContainer(
     }
 }
 
-/** The raw rounded surface every group row is built on. Clickable rows squash on press. */
+// The raw rounded surface every group row is built on. Clickable rows squash on press.
 @Composable
 fun PetalGroupItem(
     position: PetalGroupPosition,
@@ -254,7 +254,7 @@ fun PetalGroupItem(
     }
 }
 
-/** Icon badge + title/subtitle + optional trailing content (chevron by default when clickable). */
+// Icon badge + title/subtitle + optional trailing content (chevron by default when clickable).
 @Composable
 fun PetalGroupRow(
     icon: ImageVector,
@@ -314,7 +314,7 @@ fun PetalGroupRow(
     }
 }
 
-/** A row whose whole surface toggles a switch. */
+// A row whose whole surface toggles a switch.
 @Composable
 fun PetalGroupToggleRow(
     icon: ImageVector,
@@ -358,10 +358,7 @@ fun PetalGroupToggleRow(
     )
 }
 
-/**
- * A row with the badge + title header on top and an arbitrary control below it
- * (toggle button groups, sliders, buttons, status text).
- */
+// A row with the badge + title header on top and an arbitrary control below it (toggle button groups, sliders, buttons, status text).
 @Composable
 fun PetalGroupControlRow(
     icon: ImageVector,

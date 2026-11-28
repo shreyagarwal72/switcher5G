@@ -11,10 +11,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-/**
- * Listens for:
- *   adb shell am broadcast -a com.app.switcher5g.SET_NETWORK_MODE --es mode "NR_ONLY"
- */
+// Listens for: adb shell am broadcast -a com.app.switcher5g.SET_NETWORK_MODE --es mode "NR_ONLY"
 class TermuxReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {

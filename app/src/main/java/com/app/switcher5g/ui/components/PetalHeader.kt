@@ -130,7 +130,7 @@ fun PetalCollapsingTopAppBar(
     )
 }
 
-/** Creates the exit-until-collapsed behaviour every Petal screen header uses. */
+// Creates the exit-until-collapsed behaviour every Petal screen header uses.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun rememberPetalHeaderScrollBehavior(): TopAppBarScrollBehavior =

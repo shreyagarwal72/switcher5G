@@ -33,10 +33,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Petal containment design system for Material 3 Expressive surfaces.
- * Standardizes borderless surfaces, grouped-corners, and expressive spacing.
- */
+// Petal containment design system for Material 3 Expressive surfaces. Standardizes borderless surfaces, grouped-corners, and expressive spacing.
 object PetalContainmentDefaults {
     val shape = RoundedCornerShape(24.dp)
     val groupedMiddleShape = RoundedCornerShape(8.dp)
@@ -51,9 +48,7 @@ object PetalContainmentDefaults {
         @Composable get() = MaterialTheme.colorScheme.surfaceContainer
 }
 
-/**
- * Position-aware shape calculation helper for items inside vertical groups/lists.
- */
+// Position-aware shape calculation helper for items inside vertical groups/lists.
 fun getGroupItemShape(
     index: Int,
     count: Int,
@@ -80,9 +75,7 @@ fun getGroupItemShape(
     }
 }
 
-/**
- * Low-level borderless containment surface.
- */
+// Low-level borderless containment surface.
 @Composable
 fun PetalContainmentSurface(
     modifier: Modifier = Modifier,
@@ -120,9 +113,7 @@ fun PetalContainmentSurface(
     }
 }
 
-/**
- * Standard padded borderless containment.
- */
+// Standard padded borderless containment.
 @Composable
 fun PetalContainment(
     modifier: Modifier = Modifier,
@@ -154,9 +145,7 @@ fun PetalContainment(
     }
 }
 
-/**
- * Expressive Section Container with header label and optional icon.
- */
+// Expressive Section Container with header label and optional icon.
 @Composable
 fun PetalSettingsSection(
     title: String,
