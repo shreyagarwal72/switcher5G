@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,21 +53,52 @@ fun WifiBandCard(
         wifiStatus = WifiBandManager.getCurrentStatus(context)
     }
 
-    PetalGroup(
-        title = "Wi-Fi Band Switcher",
-        modifier = modifier,
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        tonalElevation = 2.dp,
     ) {
-        PetalGroupItem(
-            position = PetalGroupPosition.TOP,
-            icon = Icons.Rounded.Wifi,
-            iconShape = PetalMaterialShapes.Clover4Leaf,
-            title = if (wifiStatus.isConnected) wifiStatus.ssid else "Wi-Fi Not Connected",
-            subtitle = if (wifiStatus.isConnected) {
-                "${wifiStatus.currentBandLabel} • ${wifiStatus.frequencyMhz} MHz • ${wifiStatus.rssiDbm} dBm"
-            } else {
-                "Connect to a Wi-Fi network to lock frequency band"
-            },
-            trailing = {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    PetalShapedIcon(
+                        icon = Icons.Rounded.Wifi,
+                        shape = PetalMaterialShapes.Clover4Leaf,
+                        size = 44.dp,
+                        iconSize = 22.dp,
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            text = if (wifiStatus.isConnected) wifiStatus.ssid else "Wi-Fi Not Connected",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = if (wifiStatus.isConnected) {
+                                "${wifiStatus.currentBandLabel} • ${wifiStatus.frequencyMhz} MHz • ${wifiStatus.rssiDbm} dBm"
+                            } else {
+                                "Connect to Wi-Fi to lock frequency band"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
                 FilledTonalIconButton(
                     onClick = { wifiStatus = WifiBandManager.getCurrentStatus(context) },
                 ) {
@@ -75,36 +108,31 @@ fun WifiBandCard(
                         modifier = Modifier.size(20.dp),
                     )
                 }
-            },
-        )
+            }
 
-        PetalGroupItem(
-            position = PetalGroupPosition.BOTTOM,
-            title = "Preferred Wi-Fi Band",
-            subtitle = feedbackText ?: "Pin your device to 5 GHz / 6 GHz or let Android choose automatically",
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                PetalChoiceButtonGroup(
-                    selected = selectedBand,
-                    onSelect = { target ->
-                        selectedBand = target
-                        scope.launch {
-                            val res = WifiBandManager.applyBandPreference(
-                                context = context,
-                                ssid = wifiStatus.ssid,
-                                target = target,
-                            )
-                            feedbackText = res.getOrElse { "Failed: ${it.message}" }
-                        }
-                    },
-                    options = WifiBandTarget.entries.map {
-                        PetalButtonGroupItem(it, it.shortLabel)
-                    },
+            PetalChoiceButtonGroup(
+                selected = selectedBand,
+                onSelect = { target ->
+                    selectedBand = target
+                    scope.launch {
+                        val res = WifiBandManager.applyBandPreference(
+                            context = context,
+                            ssid = wifiStatus.ssid,
+                            target = target,
+                        )
+                        feedbackText = res.getOrElse { "Failed: ${it.message}" }
+                    }
+                },
+                options = WifiBandTarget.entries.map {
+                    PetalButtonGroupItem(it, it.shortLabel)
+                },
+            )
+
+            if (feedbackText != null) {
+                Text(
+                    text = feedbackText!!,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
                 )
             }
         }

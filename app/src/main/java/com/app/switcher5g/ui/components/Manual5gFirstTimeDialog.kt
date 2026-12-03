@@ -104,7 +104,6 @@ fun Manual5gFirstTimeDialog(
                     )
                 }
             }
-        },
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
