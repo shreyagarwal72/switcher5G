@@ -101,36 +101,103 @@ if(dark)d.style.background=g("s5g-amoled")==="true"?"#000":"#0d1513";}catch(e){}
  </div>
  <div class="hero__stage">
   <div class="hero__blob" aria-hidden="true"></div><div class="hero__blob hero__blob--2" aria-hidden="true"></div>
-  <div class="phone"><div class="phone__screen" style="background:var(--surface,#f4f7f5);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;font-family:var(--font-sans,system-ui)">
-   <div style="background:color-mix(in srgb,var(--primary,#006b5f) 14%,var(--surface,#f4f7f5));padding:24px 16px 16px;border-radius:0 0 24px 24px">
-    <div style="font-size:.7rem;opacity:.7;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Switcher 5G</div>
-    <div style="font-size:1.25rem;font-weight:800;margin-top:2px">Network Control</div>
+  <div class="phone"><div class="phone__screen" id="live-device" style="background:#f3f7f4;color:#191c1a;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;font-family:var(--font-sans,system-ui);user-select:none">
+   <div style="background:linear-gradient(180deg,rgba(0,107,95,.16),rgba(0,107,95,.07));padding:22px 16px 14px;border-radius:0 0 26px 26px;flex-shrink:0">
+    <div style="font-size:.66rem;opacity:.7;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Switcher 5G</div>
+    <div id="ld-title" style="font-size:1.22rem;font-weight:800;margin-top:2px;letter-spacing:-.02em">Network Control</div>
    </div>
-   <div style="padding:12px;display:flex;flex-direction:column;gap:10px;flex:1">
-    <div style="background:var(--surface-container,#fff);border-radius:18px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)">
-     <div style="font-size:.72rem;font-weight:700;opacity:.7;margin-bottom:6px">5G NETWORK MODE</div>
-     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.75rem;font-weight:700;text-align:center">
-      <div style="background:var(--primary,#006b5f);color:#fff;padding:8px 4px;border-radius:12px">5G SA</div>
-      <div style="background:rgba(0,0,0,.06);padding:8px 4px;border-radius:12px">5G NSA</div>
-      <div style="background:rgba(0,0,0,.06);padding:8px 4px;border-radius:12px">4G LTE</div>
+
+   <div id="ld-body" style="padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto">
+    <div data-tab-panel="home" style="display:flex;flex-direction:column;gap:10px">
+     <div style="background:#fff;border-radius:20px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+       <span style="font-size:.7rem;font-weight:800;opacity:.65;letter-spacing:.04em">5G NETWORK MODE</span>
+       <span id="ld-mode-badge" style="font-size:.68rem;font-weight:800;background:#d0f0e8;color:#004d43;padding:2px 8px;border-radius:999px">NR Only</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.74rem;font-weight:700;text-align:center">
+       <button type="button" data-ld-mode="NR Only" data-ld-rsrp="-84 dBm • n78" style="border:0;cursor:pointer;background:#006b5f;color:#fff;padding:9px 4px;border-radius:14px;font:inherit">5G SA</button>
+       <button type="button" data-ld-mode="NR + LTE" data-ld-rsrp="-91 dBm • B3+n78" style="border:0;cursor:pointer;background:#e8eeeb;color:#191c1a;padding:9px 4px;border-radius:14px;font:inherit">5G NSA</button>
+       <button type="button" data-ld-mode="LTE Only" data-ld-rsrp="-79 dBm • B40" style="border:0;cursor:pointer;background:#e8eeeb;color:#191c1a;padding:9px 4px;border-radius:14px;font:inherit">4G LTE</button>
+      </div>
+      <div id="ld-telemetry" style="margin-top:8px;font-size:.72rem;opacity:.75;font-weight:600">Signal: -84 dBm • n78</div>
+     </div>
+
+     <div style="background:#fff;border-radius:20px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+       <span style="font-size:.7rem;font-weight:800;opacity:.65;letter-spacing:.04em">WI-FI BAND SWITCHER</span>
+       <span id="ld-wifi-badge" style="font-size:.68rem;font-weight:800;background:#d0f0e8;color:#004d43;padding:2px 8px;border-radius:999px">5 GHz</span>
+      </div>
+      <div style="font-size:.82rem;font-weight:700;margin-bottom:8px">HomeFiber_5G • 5180 MHz</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.72rem;font-weight:700;text-align:center">
+       <button type="button" data-ld-wifi="Auto" style="border:0;cursor:pointer;background:#e8eeeb;color:#191c1a;padding:7px 4px;border-radius:12px;font:inherit">Auto</button>
+       <button type="button" data-ld-wifi="2.4 GHz" style="border:0;cursor:pointer;background:#e8eeeb;color:#191c1a;padding:7px 4px;border-radius:12px;font:inherit">2.4 GHz</button>
+       <button type="button" data-ld-wifi="5 GHz" style="border:0;cursor:pointer;background:#006b5f;color:#fff;padding:7px 4px;border-radius:12px;font:inherit">5 GHz</button>
+      </div>
      </div>
     </div>
-    <div style="background:var(--surface-container,#fff);border-radius:18px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)">
-     <div style="font-size:.72rem;font-weight:700;opacity:.7;margin-bottom:6px">WI-FI BAND SWITCHER</div>
-     <div style="font-size:.82rem;font-weight:700;margin-bottom:6px">HomeFiber_5G • 5180 MHz</div>
-     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.72rem;font-weight:700;text-align:center">
-      <div style="background:rgba(0,0,0,.06);padding:6px 4px;border-radius:10px">Auto</div>
-      <div style="background:rgba(0,0,0,.06);padding:6px 4px;border-radius:10px">2.4 GHz</div>
-      <div style="background:var(--primary,#006b5f);color:#fff;padding:6px 4px;border-radius:10px">5 GHz</div>
+
+    <div data-tab-panel="settings" style="display:none;flex-direction:column;gap:8px">
+     <div style="background:#fff;border-radius:18px;padding:12px;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:.82rem;font-weight:700">Google Sans Flex</div><div style="font-size:.7rem;opacity:.65">M3E Variable Font</div></div>
+      <span style="font-size:.7rem;font-weight:800;color:#006b5f">Active</span>
+     </div>
+     <div style="background:#fff;border-radius:18px;padding:12px;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:.82rem;font-weight:700">Progressive Blur</div><div style="font-size:.7rem;opacity:.65">Navbar &amp; Bottom Sheets</div></div>
+      <span style="font-size:.7rem;font-weight:800;color:#006b5f">On</span>
+     </div>
+     <div style="background:#fff;border-radius:18px;padding:12px;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:.82rem;font-weight:700">Predictive Back</div><div style="font-size:.7rem;opacity:.65">Android 14+ Gesture</div></div>
+      <span style="font-size:.7rem;font-weight:800;color:#006b5f">On</span>
+     </div>
+    </div>
+
+    <div data-tab-panel="about" style="display:none;flex-direction:column;gap:8px">
+     <div style="background:#fff;border-radius:18px;padding:14px;text-align:center">
+      <div style="font-size:.95rem;font-weight:800">Switcher 5G</div>
+      <div style="font-size:.72rem;opacity:.7;margin-top:2px">M3E Redesign • Shizuku &amp; Root</div>
+      <div style="font-size:.7rem;opacity:.6;margin-top:8px">Credits: Spectra &amp; nourddinak/BandLock</div>
      </div>
     </div>
    </div>
-   <div style="margin:0 16px 14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;justify-content:space-around;align-items:center;font-size:.75rem;font-weight:700">
-    <span style="background:color-mix(in srgb,var(--primary,#006b5f) 18%,transparent);color:var(--primary,#006b5f);padding:6px 12px;border-radius:999px">Home</span>
-    <span style="opacity:.6">Settings</span>
-    <span style="opacity:.6">About</span>
+
+   <div style="margin:0 14px 12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;justify-content:space-around;align-items:center;font-size:.74rem;font-weight:700;flex-shrink:0">
+    <button type="button" data-ld-tab="home" data-ld-title="Network Control" style="border:0;cursor:pointer;background:#d0f0e8;color:#004d43;padding:7px 14px;border-radius:999px;font:inherit">Home</button>
+    <button type="button" data-ld-tab="settings" data-ld-title="Settings" style="border:0;cursor:pointer;background:transparent;color:#4a524d;padding:7px 12px;border-radius:999px;font:inherit">Settings</button>
+    <button type="button" data-ld-tab="about" data-ld-title="About" style="border:0;cursor:pointer;background:transparent;color:#4a524d;padding:7px 12px;border-radius:999px;font:inherit">About</button>
    </div>
   </div></div>
+  <script>
+   (function(){
+    var root=document.getElementById('live-device'); if(!root)return;
+    root.querySelectorAll('[data-ld-tab]').forEach(function(btn){
+     btn.addEventListener('click',function(){
+      var t=btn.getAttribute('data-ld-tab');
+      document.getElementById('ld-title').textContent=btn.getAttribute('data-ld-title');
+      root.querySelectorAll('[data-tab-panel]').forEach(function(p){p.style.display=p.getAttribute('data-tab-panel')===t?'flex':'none';});
+      root.querySelectorAll('[data-ld-tab]').forEach(function(b){
+       var on=b===btn; b.style.background=on?'#d0f0e8':'transparent'; b.style.color=on?'#004d43':'#4a524d';
+      });
+     });
+    });
+    root.querySelectorAll('[data-ld-mode]').forEach(function(btn){
+     btn.addEventListener('click',function(){
+      document.getElementById('ld-mode-badge').textContent=btn.getAttribute('data-ld-mode');
+      document.getElementById('ld-telemetry').textContent='Signal: '+btn.getAttribute('data-ld-rsrp');
+      root.querySelectorAll('[data-ld-mode]').forEach(function(b){
+       var on=b===btn; b.style.background=on?'#006b5f':'#e8eeeb'; b.style.color=on?'#fff':'#191c1a';
+      });
+     });
+    });
+    root.querySelectorAll('[data-ld-wifi]').forEach(function(btn){
+     btn.addEventListener('click',function(){
+      document.getElementById('ld-wifi-badge').textContent=btn.getAttribute('data-ld-wifi');
+      root.querySelectorAll('[data-ld-wifi]').forEach(function(b){
+       var on=b===btn; b.style.background=on?'#006b5f':'#e8eeeb'; b.style.color=on?'#fff':'#191c1a';
+      });
+     });
+    });
+   })();
+  </script>
  </div>
 </div></section>
 
