@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import com.app.switcher5g.network.Manual5gSwitchHelper
 
 // First-Time User Dialog for Manual 5G Switching via OpenAppsLabs/5G system activity resolution.
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Manual5gFirstTimeDialog(
     onDismissRequest: () -> Unit,
@@ -29,27 +30,30 @@ fun Manual5gFirstTimeDialog(
     val context = LocalContext.current
     var dontShowAgainChecked by remember { mutableStateOf(false) }
 
-    AlertDialog(
+    SpectraModalBottomSheet(
         onDismissRequest = onDismissRequest,
-        icon = {
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 28.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             PetalShapedIcon(
                 icon = Icons.Rounded.NetworkCheck,
                 shape = PetalMaterialShapes.Clover4Leaf,
                 size = 60.dp,
                 iconSize = 30.dp,
             )
-        },
-        title = {
             Text(
                 text = "Manual 5G System Switcher",
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             )
-        },
-        text = {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
@@ -101,29 +105,32 @@ fun Manual5gFirstTimeDialog(
                 }
             }
         },
-        confirmButton = {
-            Button(
-                onClick = {
-                    onDontShowAgain(dontShowAgainChecked)
-                    onDismissRequest()
-                    Manual5gSwitchHelper.openRadioInfo(context)
-                },
-                modifier = Modifier.bouncyClickable {},
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Icon(Icons.Rounded.Bolt, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text("Launch System 5G Menu")
+                OutlinedButton(
+                    onClick = {
+                        onDontShowAgain(dontShowAgainChecked)
+                        onDismissRequest()
+                    },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text("Close")
+                }
+                Button(
+                    onClick = {
+                        onDontShowAgain(dontShowAgainChecked)
+                        onDismissRequest()
+                        Manual5gSwitchHelper.openRadioInfo(context)
+                    },
+                    modifier = Modifier.weight(1.4f).bouncyClickable {},
+                ) {
+                    Icon(Icons.Rounded.Bolt, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Launch 5G Menu")
+                }
             }
-        },
-        dismissButton = {
-            OutlinedButton(
-                onClick = {
-                    onDontShowAgain(dontShowAgainChecked)
-                    onDismissRequest()
-                },
-            ) {
-                Text("Close")
-            }
-        },
-    )
+        }
+    }
 }

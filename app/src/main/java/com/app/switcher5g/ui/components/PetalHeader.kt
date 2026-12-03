@@ -157,14 +157,17 @@ fun PetalScreenScaffold(
     Scaffold(
         modifier = modifier
             .fillMaxSize()
-            .nestedScroll(scrollBehavior.nestedScrollConnection),
+            .spectraBottomBlur(
+                enabled = true,
+                height = 104.dp,
+                maxRadius = 14.dp,
+                scrim = MaterialTheme.colorScheme.background.copy(alpha = 0.72f),
+            ),
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            PetalCollapsingTopAppBar(
+            SpectraExpressiveHeader(
                 title = title,
-                scrollBehavior = scrollBehavior,
-                onNavigateBack = onNavigateBack,
                 actions = actions,
             )
         },

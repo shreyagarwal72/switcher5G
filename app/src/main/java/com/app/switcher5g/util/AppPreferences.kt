@@ -10,7 +10,7 @@ import com.app.switcher5g.ui.theme.ColorStyle
 
 enum class ActivationMethod { AUTO, SHIZUKU, ROOT, DIRECT_ADB, RADIO_INFO }
 enum class AppThemeMode { SYSTEM, DARK, LIGHT }
-enum class AppFont { SYSTEM, NUNITO, INTER, OUTFIT, LEXEND, MANROPE, GROTESK }
+enum class AppFont { GOOGLE_SANS_FLEX, SYSTEM, NUNITO, INTER, OUTFIT, LEXEND, MANROPE, GROTESK }
 
 /**
  * Reactive SharedPreferences wrapper backed by Compose mutableStateOf properties.
@@ -198,8 +198,8 @@ class AppPreferences(private val context: Context) {
     }
 
     private fun readAppFont(): AppFont {
-        val name = prefs.getString(KEY_APP_FONT, AppFont.SYSTEM.name)
-        return runCatching { AppFont.valueOf(name ?: AppFont.SYSTEM.name) }.getOrDefault(AppFont.SYSTEM)
+        val name = prefs.getString(KEY_APP_FONT, AppFont.GOOGLE_SANS_FLEX.name)
+        return runCatching { AppFont.valueOf(name ?: AppFont.GOOGLE_SANS_FLEX.name) }.getOrDefault(AppFont.GOOGLE_SANS_FLEX)
     }
 
     private fun readAutoScanSims(): Boolean = prefs.getBoolean(KEY_AUTO_SCAN_SIMS, true)

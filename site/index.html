@@ -101,12 +101,34 @@ if(dark)d.style.background=g("s5g-amoled")==="true"?"#000":"#0d1513";}catch(e){}
  </div>
  <div class="hero__stage">
   <div class="hero__blob" aria-hidden="true"></div><div class="hero__blob hero__blob--2" aria-hidden="true"></div>
-  <div class="phone"><div class="phone__screen">
-   <div class="carousel" role="region" aria-roledescription="carousel" aria-label="App screenshots" tabindex="0">
-    <div class="carousel__track"><div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Dashboard"><img src="/assets/screens/dashboard.webp" width="540" height="1196" alt="Switcher 5G dashboard screen: mode selector and live telemetry" fetchpriority="high" decoding="async"></div><div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Setup"><img src="/assets/screens/setup.webp" width="540" height="1196" alt="Switcher 5G setup screen: shizuku and root activation" loading="lazy" decoding="async"></div><div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Settings"><img src="/assets/screens/settings.webp" width="540" height="1196" alt="Switcher 5G settings screen: themes, palettes and behavior" loading="lazy" decoding="async"></div></div>
-    <button class="carousel__nav carousel__nav--prev" type="button" aria-label="Previous screenshot"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
-    <button class="carousel__nav carousel__nav--next" type="button" aria-label="Next screenshot"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
-    <div class="carousel__ui"><button class="carousel__dot" type="button" aria-label="Show screenshot 1" aria-current="true"></button><button class="carousel__dot" type="button" aria-label="Show screenshot 2" aria-current="false"></button><button class="carousel__dot" type="button" aria-label="Show screenshot 3" aria-current="false"></button></div>
+  <div class="phone"><div class="phone__screen" style="background:var(--surface,#f4f7f5);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;font-family:var(--font-sans,system-ui)">
+   <div style="background:color-mix(in srgb,var(--primary,#006b5f) 14%,var(--surface,#f4f7f5));padding:24px 16px 16px;border-radius:0 0 24px 24px">
+    <div style="font-size:.7rem;opacity:.7;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Switcher 5G</div>
+    <div style="font-size:1.25rem;font-weight:800;margin-top:2px">Network Control</div>
+   </div>
+   <div style="padding:12px;display:flex;flex-direction:column;gap:10px;flex:1">
+    <div style="background:var(--surface-container,#fff);border-radius:18px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)">
+     <div style="font-size:.72rem;font-weight:700;opacity:.7;margin-bottom:6px">5G NETWORK MODE</div>
+     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.75rem;font-weight:700;text-align:center">
+      <div style="background:var(--primary,#006b5f);color:#fff;padding:8px 4px;border-radius:12px">5G SA</div>
+      <div style="background:rgba(0,0,0,.06);padding:8px 4px;border-radius:12px">5G NSA</div>
+      <div style="background:rgba(0,0,0,.06);padding:8px 4px;border-radius:12px">4G LTE</div>
+     </div>
+    </div>
+    <div style="background:var(--surface-container,#fff);border-radius:18px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)">
+     <div style="font-size:.72rem;font-weight:700;opacity:.7;margin-bottom:6px">WI-FI BAND SWITCHER</div>
+     <div style="font-size:.82rem;font-weight:700;margin-bottom:6px">HomeFiber_5G • 5180 MHz</div>
+     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.72rem;font-weight:700;text-align:center">
+      <div style="background:rgba(0,0,0,.06);padding:6px 4px;border-radius:10px">Auto</div>
+      <div style="background:rgba(0,0,0,.06);padding:6px 4px;border-radius:10px">2.4 GHz</div>
+      <div style="background:var(--primary,#006b5f);color:#fff;padding:6px 4px;border-radius:10px">5 GHz</div>
+     </div>
+    </div>
+   </div>
+   <div style="margin:0 16px 14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;justify-content:space-around;align-items:center;font-size:.75rem;font-weight:700">
+    <span style="background:color-mix(in srgb,var(--primary,#006b5f) 18%,transparent);color:var(--primary,#006b5f);padding:6px 12px;border-radius:999px">Home</span>
+    <span style="opacity:.6">Settings</span>
+    <span style="opacity:.6">About</span>
    </div>
   </div></div>
  </div>

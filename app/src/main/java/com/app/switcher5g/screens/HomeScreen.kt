@@ -68,7 +68,7 @@ fun MainScreen(
             },
         )
 
-        StrideFloatingNav(
+        SpectraFloatingNavBar(
             currentRoute = route,
             onNavigate = { target -> route = target },
             modifier = Modifier.align(Alignment.BottomCenter),
@@ -287,6 +287,8 @@ fun HomeScreenContent(prefs: AppPreferences) {
             }
 
             // 2. Real-time Cellular Signal & Telemetry Monitor
+            WifiBandCard()
+
             CellularSignalMonitorCard(
                 subId = selectedSubId,
                 modifier = Modifier.entrance(1),

@@ -52,25 +52,17 @@ jobs:
               -dname "CN=Switcher5G, OU=Mobile, O=OpenSource, L=City, ST=State, C=US"
           fi
 
-      - name: Build Debug & Release APKs
+      - name: Build Release APK
         env:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
-          gradle assemble --no-daemon
+          gradle assembleRelease --no-daemon
           mkdir -p release_assets
-          # Copy outputs with clear standardized naming
           for apk in app/build/outputs/apk/release/*.apk; do
             if [ -f "$apk" ]; then
               cp "$apk" release_assets/switcher5g-release.apk
-              cp "$apk" release_assets/app-release.apk
-            fi
-          done
-          for apk in app/build/outputs/apk/debug/*.apk; do
-            if [ -f "$apk" ]; then
-              cp "$apk" release_assets/switcher5g-debug.apk
-              cp "$apk" release_assets/app-debug.apk
             fi
           done
 

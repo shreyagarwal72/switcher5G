@@ -57,6 +57,7 @@ private fun weightedTiers(resId: Int, top: Int = 900): Tiers = Tiers(
 )
 
 fun appTypography(font: AppFont): Typography = when (font) {
+    AppFont.GOOGLE_SANS_FLEX -> buildTypography(weightedTiers(R.font.google_sans_flex_variable))
     AppFont.SYSTEM -> buildTypography(
         Tiers(FontFamily.Default, FontFamily.Default, FontFamily.Default, FontFamily.Default, FontFamily.Default)
     )

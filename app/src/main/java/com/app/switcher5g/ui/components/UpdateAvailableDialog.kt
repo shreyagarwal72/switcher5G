@@ -21,6 +21,7 @@ import com.app.switcher5g.update.UpdateManager
 import kotlinx.coroutines.launch
 
 // Proper Update Available Dialog triggered on app start or manual check when a new release is available.
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UpdateAvailableDialog(
     updateInfo: UpdateInfo,
@@ -31,27 +32,30 @@ fun UpdateAvailableDialog(
     var isDownloading by remember { mutableStateOf(false) }
     var downloadProgress by remember { mutableFloatStateOf(0f) }
 
-    AlertDialog(
+    SpectraModalBottomSheet(
         onDismissRequest = { if (!isDownloading) onDismissRequest() },
-        icon = {
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 28.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             PetalShapedIcon(
                 icon = Icons.Rounded.SystemUpdate,
                 shape = PetalMaterialShapes.Cookie9Sided,
                 size = 60.dp,
                 iconSize = 30.dp,
             )
-        },
-        title = {
             Text(
                 text = "New Update Available! (v${updateInfo.latestVersion})",
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             )
-        },
-        text = {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
@@ -100,38 +104,43 @@ fun UpdateAvailableDialog(
                 }
             }
         },
-        confirmButton = {
-            Button(
-                enabled = !isDownloading && updateInfo.apkUrl.isNotBlank(),
-                onClick = {
-                    isDownloading = true
-                    scope.launch {
-                        UpdateManager.downloadAndInstallApk(
-                            context = context,
-                            apkUrl = updateInfo.apkUrl,
-                            onProgress = { progress -> downloadProgress = progress },
-                        )
-                        isDownloading = false
-                        onDismissRequest()
-                    }
-                },
-                modifier = Modifier.bouncyClickable {},
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (isDownloading) {
-                    PetalLoadingIndicator(size = 18.dp)
-                } else {
-                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                if (!isDownloading) {
+                    OutlinedButton(
+                        onClick = onDismissRequest,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Text("Later")
+                    }
                 }
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(if (isDownloading) "Downloading…" else "Download & Install")
-            }
-        },
-        dismissButton = {
-            if (!isDownloading) {
-                OutlinedButton(onClick = onDismissRequest) {
-                    Text("Later")
+                Button(
+                    enabled = !isDownloading && updateInfo.apkUrl.isNotBlank(),
+                    onClick = {
+                        isDownloading = true
+                        scope.launch {
+                            UpdateManager.downloadAndInstallApk(
+                                context = context,
+                                apkUrl = updateInfo.apkUrl,
+                                onProgress = { progress -> downloadProgress = progress },
+                            )
+                            isDownloading = false
+                            onDismissRequest()
+                        }
+                    },
+                    modifier = Modifier.weight(1.4f).bouncyClickable {},
+                ) {
+                    if (isDownloading) {
+                        PetalLoadingIndicator(size = 18.dp)
+                    } else {
+                        Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                    }
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(if (isDownloading) "Downloading…" else "Download & Install")
                 }
             }
-        },
-    )
+        }
+    }
 }
