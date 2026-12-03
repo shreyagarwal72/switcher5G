@@ -121,9 +121,13 @@ fun SpectraFloatingNavBar(
     ) {
         Surface(
             shape = RoundedCornerShape(32.dp),
-            color = scheme.surfaceContainerHighest.copy(alpha = 0.90f),
+            color = scheme.surfaceContainerHighest.copy(alpha = 0.92f),
             tonalElevation = 8.dp,
-            shadowElevation = 12.dp,
+            shadowElevation = 14.dp,
+            border = androidx.compose.foundation.BorderStroke(
+                width = 1.dp,
+                color = scheme.outlineVariant.copy(alpha = 0.35f),
+            ),
         ) {
             Box(
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
