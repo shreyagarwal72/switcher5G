@@ -116,14 +116,14 @@ fun SpectraFloatingNavBar(
         modifier = modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 24.dp, vertical = 14.dp),
+            .padding(horizontal = 28.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
         Surface(
             shape = RoundedCornerShape(32.dp),
-            color = scheme.surfaceContainerHigh.copy(alpha = 0.88f),
-            tonalElevation = 6.dp,
-            shadowElevation = 10.dp,
+            color = scheme.surfaceContainerHighest.copy(alpha = 0.90f),
+            tonalElevation = 8.dp,
+            shadowElevation = 12.dp,
         ) {
             Box(
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
